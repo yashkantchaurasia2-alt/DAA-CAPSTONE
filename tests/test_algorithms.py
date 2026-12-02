@@ -250,7 +250,7 @@ class TestDataValidation(unittest.TestCase):
             load_dataset(self.write("P1,A,3,10:00,HIGH\n", "from,to,km\nD,A,-1\n"))
 
 
-class MenuTest(unittest.TestCase):
+class TestMenu(unittest.TestCase):
     """Ctrl-D (end of input) at any prompt must leave the menu cleanly."""
 
     def run_menu(self, answers):
