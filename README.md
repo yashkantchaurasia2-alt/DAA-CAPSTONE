@@ -20,7 +20,7 @@ It also **times each step** on small and large inputs and draws runtime charts.
 You need **Python 3.8 or newer**. The planner itself uses only the standard library; `matplotlib` is only needed for the PNG charts.
 
 ```bash
-cd daa-courier-planner
+cd DAA-CAPSTONE
 pip install -r requirements.txt
 ```
 
@@ -124,7 +124,7 @@ Then run `python main.py plan --data path/to/folder --capacity 40`. Bad input gi
 ## 4. Folder guide
 
 ```
-daa-courier-planner/
+DAA-CAPSTONE/
 ├── main.py                 command line + menu
 ├── courier/
 │   ├── models.py           Parcel, Location, Trip; parcel value formula
