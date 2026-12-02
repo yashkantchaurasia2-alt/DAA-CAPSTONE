@@ -287,7 +287,7 @@ Arrival times use 30 km/h and 5 minutes per stop. For example, trip 1 reaches A 
 
 The generator places points at random in a 20 × 20 km city. It joins each point to its 3 nearest neighbours (road length = straight distance × 1.25) and adds roads until every point can be reached. A fixed seed means the same data every time.
 
-### 4.2 Correctness test cases (`python main.py test`, 21 tests, all pass)
+### 4.2 Correctness test cases (`python main.py test`, 23 tests, all pass)
 
 | Area | Test | What it proves |
 |---|---|---|
@@ -309,6 +309,7 @@ The generator places points at random in a 20 × 20 km city. It joins each point
 | Planner | 12 combinations of capacity × vans × zones, with a 500 kg parcel | settings + "too heavy" |
 | Input | unknown destination, zero/decimal weight, bad time, bad priority, duplicate id, negative road | clear error messages |
 | Traces | every trace function returns the same result as the real algorithm | the viva traces are trustworthy |
+| Menu | Ctrl-D at every prompt exits cleanly; an unknown trace algorithm or non-numeric answer shows the error and returns to the menu | the menu never crashes |
 
 ![tests](screenshots/07_unit_tests.png)
 
