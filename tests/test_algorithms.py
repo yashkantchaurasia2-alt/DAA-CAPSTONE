@@ -250,5 +250,41 @@ class TestDataValidation(unittest.TestCase):
             load_dataset(self.write("P1,A,3,10:00,HIGH\n", "from,to,km\nD,A,-1\n"))
 
 
+class MenuTest(unittest.TestCase):
+    """Ctrl-D (end of input) at any prompt must leave the menu cleanly."""
+
+    def run_menu(self, answers):
+        import builtins
+        import contextlib
+        import io
+        import main as cli
+        feed = iter(answers)
+
+        def fake_input(prompt=""):
+            try:
+                return next(feed)
+            except StopIteration:
+                raise EOFError
+        original = builtins.input
+        builtins.input = fake_input
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return cli.menu(cli.build_parser())
+        finally:
+            builtins.input = original
+
+    def test_ctrl_d_at_every_prompt_exits_cleanly(self):
+        cases = {"main menu": [],
+                 "capacity question": ["1"],
+                 "vans question": ["1", "30"],
+                 "folder question": ["4"],
+                 "generate question": ["5", "20"],
+                 "trace question": ["6"],
+                 "press Enter after a run": ["6", "sort"]}
+        for where, answers in cases.items():
+            with self.subTest(where=where):
+                self.assertEqual(self.run_menu(answers), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

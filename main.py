@@ -183,6 +183,14 @@ def ask(prompt, default):
 
 
 def menu(parser):
+    try:
+        return _menu_loop(parser)
+    except EOFError:          # Ctrl-D (Ctrl-Z + Enter on Windows) at any prompt
+        print()
+        return 0
+
+
+def _menu_loop(parser):
     while True:
         print("\n=== Mini-Courier Planner ===")
         print(" 1  Plan the SMALL sample  (8 points, 12 parcels)")
@@ -194,10 +202,7 @@ def menu(parser):
         print(" 7  Run the benchmark (quick)")
         print(" 8  Run the tests")
         print(" 0  Exit")
-        try:
-            choice = input("Choose: ").strip()
-        except EOFError:
-            return 0
+        choice = input("Choose: ").strip()
         try:
             if choice == "0":
                 return 0
