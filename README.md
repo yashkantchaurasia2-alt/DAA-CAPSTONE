@@ -139,7 +139,7 @@ DAA-CAPSTONE/
 │   ├── visualize.py        route map and charts
 │   └── data_io.py          CSV loading, validation, random generator
 ├── data/                   small (hand-made), medium, large (generated)
-├── tests/                  22 unit tests
+├── tests/                  23 unit tests
 ├── outputs/                saved plans + benchmark charts and tables
 ├── screenshots/            terminal screenshots of real runs
 ├── docs/viva-notes.md      likely viva questions with answers
@@ -150,7 +150,7 @@ DAA-CAPSTONE/
 
 | | Result |
 |---|---|
-| Correctness | 22 unit tests pass. DP matches brute force on 100 random cases; heap Dijkstra matches array Dijkstra on every node |
+| Correctness | 23 unit tests pass. DP matches brute force on 100 random cases; heap Dijkstra matches array Dijkstra on every node |
 | Sorting 20,000 parcels | merge 70 ms, quick 59 ms, heap 106 ms (insertion already takes 120 ms at 2,000) |
 | Dijkstra, 4,001 nodes | heap about 4 ms vs array about 300 ms (roughly 80× faster) |
 | Nearest-neighbour TSP | 1–8% longer than the true optimum; with 2-opt 0–0.7% |

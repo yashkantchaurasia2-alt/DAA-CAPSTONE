@@ -227,8 +227,12 @@ def _menu_loop(parser):
             else:
                 print("Please type a number from the menu.")
                 continue
-            args = parser.parse_args(argv)
-            args.func(args)
+            try:
+                args = parser.parse_args(argv)
+            except SystemExit:    # argparse already printed what was wrong
+                args = None
+            if args is not None:
+                args.func(args)
         except (DataError, ValueError, KeyError) as exc:
             print(f"Error: {exc}")
         input("\nPress Enter to return to the menu...")

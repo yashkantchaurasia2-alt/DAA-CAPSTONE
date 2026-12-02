@@ -285,6 +285,19 @@ class MenuTest(unittest.TestCase):
             with self.subTest(where=where):
                 self.assertEqual(self.run_menu(answers), 0)
 
+    def test_bad_answer_returns_to_menu(self):
+        import contextlib
+        import io
+        cases = {"unknown trace algorithm": ["6", "3", ""],
+                 "non-numeric capacity": ["1", "abc", "", ""],
+                 "non-numeric parcel count": ["5", "", "lots", "", "", ""]}
+        for where, answers in cases.items():
+            with self.subTest(where=where):
+                # menu must survive the bad answer, show the menu again,
+                # and only then exit on end of input; argparse's message goes to stderr
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(self.run_menu(answers + ["0"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
